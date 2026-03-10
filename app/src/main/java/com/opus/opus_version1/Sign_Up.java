@@ -32,7 +32,6 @@ import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.Objects;
-import java.util.logging.SimpleFormatter;
 import java.util.regex.Pattern;
 
 public class Sign_Up extends AppCompatActivity {

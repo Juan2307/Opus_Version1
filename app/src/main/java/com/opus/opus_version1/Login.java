@@ -2,8 +2,6 @@ package com.opus.opus_version1;
 
 import android.app.AlertDialog;
 import android.content.Intent;
-import android.content.IntentFilter;
-import android.net.ConnectivityManager;
 import android.os.Bundle;
 import android.os.Handler;
 import android.util.Patterns;
@@ -65,9 +63,9 @@ public class Login extends AppCompatActivity {
         mdialog = new SpotsDialog.Builder().setContext(this).setMessage("Espere Un Momento").setCancelable(false).build();
         //Instrucciones Al Dar Click
         olvidasteContrasena.setOnClickListener(v -> {
-                startActivity(new Intent(this, ForgotPassword.class));
-                overridePendingTransition(0, zoomOut);
-                finish();
+            startActivity(new Intent(this, ForgotPassword.class));
+            overridePendingTransition(0, zoomOut);
+            finish();
         });
         inicioSesion.setOnClickListener(v -> {
             if (Internet.isOnline(this)) {
@@ -84,9 +82,9 @@ public class Login extends AppCompatActivity {
             }
         });
         nuevoUsuario.setOnClickListener(v -> {
-                startActivity(new Intent(Login.this, SplashScreen.class));
-                overridePendingTransition(0, zoomOut);
-                finish();
+            startActivity(new Intent(Login.this, SplashScreen.class));
+            overridePendingTransition(0, zoomOut);
+            finish();
         });
 
         //Google

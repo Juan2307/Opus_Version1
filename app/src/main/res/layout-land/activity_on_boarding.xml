@@ -31,7 +31,7 @@
         android:padding="10dp"
         android:background="@color/traslucido"
         android:textColor="@color/black"
-        android:drawableEnd="@drawable/skip_icon"/>
+        android:drawableEnd="@drawable/skip_icon" />
 
     <RelativeLayout
         android:id="@+id/relativelayout"
@@ -56,7 +56,7 @@
             android:layout_height="wrap_content"
             android:layout_alignParentBottom="true"
             android:paddingBottom="20dp"
-            android:orientation="horizontal"/>
+            android:orientation="horizontal" />
 
         <Button
             android:id="@+id/next_btn"

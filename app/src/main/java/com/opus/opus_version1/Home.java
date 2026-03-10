@@ -175,8 +175,8 @@ public class Home extends AppCompatActivity implements NavigationView.OnNavigati
                 AlertDialog.Builder builder2 = new AlertDialog.Builder(this);
                 builder2.setMessage("¿Deseas Eliminar Tu Cuenta Opus?").setPositiveButton("Si", (dialog, which) -> {
                     if (Internet.isOnline(this)) {
-                            //Llamar al metodo SignOut para salir de aqui
-                            signOut();
+                        //Llamar al metodo SignOut para salir de aqui
+                        signOut();
                     } else {
                         Toast.makeText(Home.this, "¡Sin Acceso A Internet, Verifique Su Conexión.!", Toast.LENGTH_SHORT).show();
                     }

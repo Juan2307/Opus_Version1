@@ -1,13 +1,13 @@
 package com.opus.opus_version1;
 
-import androidx.annotation.NonNull;
-import androidx.appcompat.app.AppCompatActivity;
-
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.MenuItem;
 import android.widget.ImageView;
 import android.widget.Toast;
+
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
 
 import com.bumptech.glide.Glide;
 import com.google.android.material.switchmaterial.SwitchMaterial;
@@ -60,9 +60,9 @@ public class Perfil extends AppCompatActivity {
     //Flecha Atras
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-            startActivity(new Intent(Perfil.this, OnBoarding.class));
-            overridePendingTransition(0, zoomOut);
-            finish();
+        startActivity(new Intent(Perfil.this, OnBoarding.class));
+        overridePendingTransition(0, zoomOut);
+        finish();
         return super.onOptionsItemSelected(item);
     }
 

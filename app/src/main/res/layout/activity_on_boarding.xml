@@ -14,8 +14,7 @@
         app:layout_constraintBottom_toTopOf="@+id/relativelayout"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
-    </androidx.viewpager.widget.ViewPager>
+        app:layout_constraintTop_toTopOf="parent"></androidx.viewpager.widget.ViewPager>
 
     <Button
         android:id="@+id/skip_btn"
@@ -28,7 +27,7 @@
         android:padding="10dp"
         android:background="@color/traslucido"
         android:textColor="@color/black"
-        android:drawableEnd="@drawable/skip_icon"/>
+        android:drawableEnd="@drawable/skip_icon" />
 
     <RelativeLayout
         android:id="@+id/relativelayout"
@@ -53,7 +52,7 @@
             android:layout_height="wrap_content"
             android:layout_alignParentBottom="true"
             android:paddingBottom="20dp"
-            android:orientation="horizontal"/>
+            android:orientation="horizontal" />
 
         <Button
             android:id="@+id/next_btn"

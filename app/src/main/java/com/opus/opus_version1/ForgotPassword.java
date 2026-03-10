@@ -11,7 +11,6 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
-
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.firebase.auth.FirebaseAuth;
@@ -55,9 +54,9 @@ public class ForgotPassword extends AppCompatActivity {
         emailEditText = findViewById(R.id.emailEditText);
         //Al Dar Click Procesos
         nuevoUsuario.setOnClickListener(v -> {
-                startActivity(new Intent(ForgotPassword.this, SplashScreen.class));
-                overridePendingTransition(0, translateRight);
-                finish();
+            startActivity(new Intent(ForgotPassword.this, SplashScreen.class));
+            overridePendingTransition(0, translateRight);
+            finish();
         });
         recuperarBoton.setOnClickListener(v -> {
             if (Internet.isOnline(this)) {

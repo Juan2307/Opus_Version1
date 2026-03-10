@@ -38,7 +38,7 @@
                 android:text="@string/nombre"
                 android:textSize="16sp"
                 android:textStyle="bold"
-                android:layout_margin="20dp"/>
+                android:layout_margin="20dp" />
 
             <androidx.core.widget.NestedScrollView
                 android:layout_width="match_parent"

@@ -1,6 +1,5 @@
 package com.opus.opus_version1;
 
-import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;

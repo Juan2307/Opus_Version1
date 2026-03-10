@@ -1,15 +1,18 @@
 plugins {
     id 'com.android.application'
     id 'com.google.gms.google-services'
+    id 'com.google.android.libraries.mapsplatform.secrets-gradle-plugin'
 }
 
 android {
-    compileSdk 32
+
+    namespace 'com.CannineShop.official'
+    compileSdk 36
 
     defaultConfig {
-        applicationId "com.opus.opus_version1"
-        minSdk 26
-        targetSdk 31
+        applicationId "com.CannineShop.official"
+        minSdk 23
+        targetSdk 36
         versionCode 1
         versionName "1.0"
 
@@ -22,55 +25,73 @@ android {
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
+
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
     }
-    namespace 'com.opus.opus_version1'
+
+    buildFeatures {
+        viewBinding true
+    }
 }
+
 
 dependencies {
 
-    implementation 'androidx.appcompat:appcompat:1.5.0'
-    implementation 'com.google.android.material:material:1.6.1'
-    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
-    implementation 'androidx.legacy:legacy-support-v4:1.0.0'
-    implementation 'androidx.navigation:navigation-ui:2.5.1'
-    testImplementation 'junit:junit:'
-    androidTestImplementation 'androidx.test.ext:junit:1.1.3'
-    androidTestImplementation 'androidx.test.espresso:espresso-core:3.4.0'
+    // Firebase BOM (gestiona versiones automáticamente)
+    implementation platform('com.google.firebase:firebase-bom:34.10.0')
 
-    //Insert Gif
-    implementation 'pl.droidsonroids.gif:android-gif-drawable:1.2.19'
+    // Firebase
+    implementation 'com.google.firebase:firebase-database'
+    implementation 'com.google.firebase:firebase-auth'
+    implementation 'com.google.firebase:firebase-messaging'
+    implementation 'com.google.firebase:firebase-inappmessaging-display'
+    implementation 'com.google.firebase:firebase-storage'
 
-    //Material.io
-    implementation 'com.google.android.material:material:1.6.1'
+    // Google Services
+    implementation 'com.google.android.gms:play-services-maps:20.0.0'
+    implementation 'com.google.android.gms:play-services-auth:21.5.1'
+
+    // AndroidX
+    implementation 'androidx.appcompat:appcompat:1.7.1'
+    implementation 'androidx.core:core-ktx:1.17.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.2.1'
+
+    // Material Design
+    implementation 'com.google.android.material:material:1.13.0'
 
     //GitHub
-    implementation 'com.github.bumptech.glide:glide:4.12.0'
+    implementation 'com.github.bumptech.glide:glide:5.0.5'
 
-    //Servicios Of Gogle
-    implementation 'com.google.android.gms:play-services-auth:20.2.0'
-    implementation platform('com.google.firebase:firebase-bom:30.2.0')
-    implementation 'com.google.firebase:firebase-auth'
-    implementation 'com.google.android.gms:play-services-auth:20.2.0'
+    // Kotlin
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:2.2.10"
 
-    //Img Circulo Perfil
-    api 'com.theartofdev.edmodo:android-image-cropper:2.8.+'
-    implementation 'de.hdodenhof:circleimageview:3.1.0'
-    implementation 'com.squareup.picasso:picasso:2.8'
+    // Animaciones
+    implementation 'com.airbnb.android:lottie:6.7.1'
+    implementation 'com.cuberto:liquid-swipe:1.0.0'
 
-    //Servicios Of Firebase
-    implementation 'com.google.firebase:firebase-storage:20.0.1'
-    implementation 'com.firebaseui:firebase-ui-database:8.0.1'
-    implementation 'com.firebaseui:firebase-ui-firestore:8.0.1'
-    implementation 'com.google.firebase:firebase-common-ktx:20.1.1'
-    implementation 'com.google.firebase:firebase-auth:21.0.7'
-    implementation 'com.google.firebase:firebase-database:20.0.5'
-    //Edad
-    implementation 'joda-time:joda-time:2.11.1'
-    //Dialog Cargando
-    implementation 'com.github.d-max:spots-dialog:1.1@aar'
-    //Leer PDF
+    // PDF Viewer
     implementation 'com.github.barteksc:android-pdf-viewer:3.2.0-beta.1'
+
+    // Dialog Loading
+    implementation 'com.github.d-max:spots-dialog:1.1@aar'
+
+    //Edad
+    implementation 'joda-time:joda-time:2.14.1'
+
+    // Image Cropper
+    implementation 'com.github.ArthurHub:Android-Image-Cropper:2.8.0'
+
+    // Imagen perfil circular
+    implementation 'de.hdodenhof:circleimageview:3.1.0'
+
+    // Cargar imágenes
+    implementation 'com.squareup.picasso:picasso:2.71828'
+
+    // Tests
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.3.0'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.7.0'
+
 }
