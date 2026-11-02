@@ -30,47 +30,41 @@ android {
 }
 
 dependencies {
-
     implementation 'androidx.appcompat:appcompat:1.5.0'
     implementation 'com.google.android.material:material:1.6.1'
     implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
     implementation 'androidx.legacy:legacy-support-v4:1.0.0'
     implementation 'androidx.navigation:navigation-ui:2.5.1'
-    testImplementation 'junit:junit:'
+    testImplementation 'junit:junit:4.13.2'
     androidTestImplementation 'androidx.test.ext:junit:1.1.3'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.4.0'
 
     //Insert Gif
     implementation 'pl.droidsonroids.gif:android-gif-drawable:1.2.19'
 
-    //Material.io
-    implementation 'com.google.android.material:material:1.6.1'
-
     //GitHub
     implementation 'com.github.bumptech.glide:glide:4.12.0'
 
-    //Servicios Of Gogle
+    //Servicios de Google y Firebase
     implementation 'com.google.android.gms:play-services-auth:20.2.0'
     implementation platform('com.google.firebase:firebase-bom:30.2.0')
     implementation 'com.google.firebase:firebase-auth'
-    implementation 'com.google.android.gms:play-services-auth:20.2.0'
+    implementation 'com.google.firebase:firebase-storage'
+    implementation 'com.google.firebase:firebase-database'
+    implementation 'com.google.firebase:firebase-firestore'
+    implementation 'com.google.firebase:firebase-common-ktx'
 
-    //Img Circulo Perfil
-    api 'com.theartofdev.edmodo:android-image-cropper:2.8.+'
+    //Img Circulo Perfil - Migrado a CanHub (Versión mantenida)
+    implementation 'com.github.CanHub:Android-Image-Cropper:3.3.5'
     implementation 'de.hdodenhof:circleimageview:3.1.0'
     implementation 'com.squareup.picasso:picasso:2.8'
 
-    //Servicios Of Firebase
-    implementation 'com.google.firebase:firebase-storage:20.0.1'
-    implementation 'com.firebaseui:firebase-ui-database:8.0.1'
-    implementation 'com.firebaseui:firebase-ui-firestore:8.0.1'
-    implementation 'com.google.firebase:firebase-common-ktx:20.1.1'
-    implementation 'com.google.firebase:firebase-auth:21.0.7'
-    implementation 'com.google.firebase:firebase-database:20.0.5'
     //Edad
     implementation 'joda-time:joda-time:2.11.1'
-    //Dialog Cargando
-    implementation 'com.github.d-max:spots-dialog:1.1@aar'
+    
+    //Dialog Cargando - JitPack
+    implementation 'com.github.d-max:spots-dialog:1.1'
+    
     //Leer PDF
-    implementation 'com.github.barteksc:android-pdf-viewer:3.2.0-beta.1'
+    // implementation 'com.github.barteksc:AndroidPdfViewer:3.2.0-beta.1'
 }

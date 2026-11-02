@@ -25,7 +25,11 @@ import com.google.firebase.storage.StorageReference;
 import com.google.firebase.storage.StorageTask;
 import com.opus.opus_version1.Internet.Internet;
 import com.squareup.picasso.Picasso;
-import com.theartofdev.edmodo.cropper.CropImage;
+import com.canhub.cropper.CropImage;
+import com.canhub.cropper.CropImageContract;
+import com.canhub.cropper.CropImageContractOptions;
+import com.canhub.cropper.CropImageOptions;
+import com.canhub.cropper.CropImageView;
 
 import java.util.HashMap;
 import java.util.Objects;
@@ -72,7 +76,12 @@ public class ActualizarFoto extends AppCompatActivity {
         profileChangeBtn = findViewById(R.id.change_profile_btn);
 
         //Proceso Al Dar Click
-        profileChangeBtn.setOnClickListener(view -> CropImage.activity().setAspectRatio(1, 1).start(ActualizarFoto.this));
+        profileChangeBtn.setOnClickListener(view -> {
+            CropImageContractOptions options = new CropImageContractOptions(null, new CropImageOptions());
+            options.setAspectRatio(1, 1);
+            options.setGuidelines(CropImageView.Guidelines.ON);
+            cropImage.launch(options);
+        });
         closeButton.setOnClickListener(view -> {
             startActivity(new Intent(ActualizarFoto.this, ActualizarDatos.class));
             finish();
@@ -116,16 +125,18 @@ public class ActualizarFoto extends AppCompatActivity {
         });
     }
 
+    private final androidx.activity.result.ActivityResultLauncher<CropImageContractOptions> cropImage =
+            registerForActivityResult(new CropImageContract(), result -> {
+                if (result.isSuccessful()) {
+                    imagenUri = result.getUriContent();
+                    profileImageView.setImageURI(imagenUri);
+                } else {
+                    Toast.makeText(ActualizarFoto.this, "Error Intente De Nuevo", Toast.LENGTH_SHORT).show();
+                }
+            });
+
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
-
-        if (requestCode == CropImage.CROP_IMAGE_ACTIVITY_REQUEST_CODE && resultCode == RESULT_OK && data != null) {
-            CropImage.ActivityResult result = CropImage.getActivityResult(data);
-            imagenUri = result.getUri();
-            profileImageView.setImageURI(imagenUri);
-        } else {
-            Toast.makeText(ActualizarFoto.this, "Error Intente De Nuevo", Toast.LENGTH_SHORT).show();
-        }
         super.onActivityResult(requestCode, resultCode, data);
     }
 
